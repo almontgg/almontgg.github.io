@@ -1,0 +1,13 @@
+{
+ "updated": "2026-12-06",
+ "lanterns": [
+  {
+   "iso": "IT",
+   "name": "Italy",
+   "lat": 41.9028,
+   "lon": 12.4964,
+   "count": 1,
+   "first": "AlmontGG"
+  }
+ ]
+}
