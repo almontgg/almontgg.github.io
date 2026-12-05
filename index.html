@@ -7,7 +7,14 @@
 <meta name="description" content="Italian farm boy, looking beyond borders. Learning English live while playing Fortnite. Welcome, GGers!">
 <meta property="og:title" content="Almont GG">
 <meta property="og:description" content="Italian farm boy, looking beyond borders. Learning English live on Twitch. Welcome, GGers!">
-<meta property="og:image" content="avatar.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://almontgg.github.io/">
+<meta property="og:image" content="https://almontgg.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Almont GG: Almont and the calf leaning on a farm fence at sunset">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://almontgg.github.io/og.jpg">
 <link rel="icon" href="favicon.png">
 <style>
   @font-face { font-family: "Titan One"; src: url("TitanOne-Regular.ttf"); font-display: swap; }
@@ -53,7 +60,7 @@
   <a class="btn" href="https://www.tiktok.com/@almont.gg"><span class="ico">🎵</span><span>TikTok<small>clips, fails and farm life</small></span></a>
   <a class="btn" href="https://www.youtube.com/@AlmontGG"><span class="ico">▶️</span><span>YouTube<small>Fortnite challenges and best moments</small></span></a>
   <a class="btn" href="https://www.instagram.com/almont.gg"><span class="ico">📸</span><span>Instagram<small>behind the scenes</small></span></a>
-  <a class="btn" href="https://discord.gg/CGghACdAX"><span class="ico">💬</span><span>Discord<small>join the farm between streams</small></span></a>
+  <a class="btn" href="https://discord.gg/aeSJP3Ueyt"><span class="ico">💬</span><span>Discord<small>join the farm between streams</small></span></a>
 
   <div class="card">
     <h2>NEXT STREAM</h2>
@@ -64,10 +71,20 @@
   <footer>You don't have to be a good gamer to be a GGer. Play together. Laugh together. Always GG.</footer>
 </main>
 <script>
-/* next stream: Tue/Thu/Sun 21:30 Europe/Rome, shown in the visitor's own time zone */
+/* next stream: Tue/Thu/Sun 21:30 Europe/Rome, shown in the visitor's own time zone.
+   DEBUT: date of the first stream ("YYYY-MM-DD", 21:30 Italian time). While it is null the page says "coming soon". */
 (function () {
+  const DEBUT = null;
   const days = [0, 2, 4];                       // Sunday, Tuesday, Thursday
   const now = new Date();
+  const el = document.getElementById("next");
+  if (!DEBUT) { el.textContent = "The first stream is coming soon! Follow on Twitch to get a notification when I go live."; return; }
+  const d0 = new Date(DEBUT + "T21:30:00Z");
+  const debutStart = new Date(d0.getTime() - romeOffsetMinutes(d0) * 60000);
+  if (debutStart.getTime() + 2 * 3600e3 > now.getTime() && debutStart > now) {
+    el.textContent = "First stream: " + debutStart.toLocaleString(undefined, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + " (your time)";
+    return;
+  }
   function romeOffsetMinutes(d) {
     const s = d.toLocaleString("en-US", { timeZone: "Europe/Rome", hour12: false });
     return (new Date(s) - new Date(d.toLocaleString("en-US", { timeZone: "UTC", hour12: false }))) / 60000;
@@ -77,10 +94,10 @@
     const off = romeOffsetMinutes(d);
     const start = new Date(d.getTime() - off * 60000);
     const romeDay = new Date(start.toLocaleString("en-US", { timeZone: "Europe/Rome" })).getDay();
-    if (days.includes(romeDay) && start.getTime() + 2 * 3600e3 > now.getTime()) {
+    if (days.includes(romeDay) && start.getTime() + 2 * 3600e3 > now.getTime() && start.getTime() >= debutStart.getTime() - 3600e3) {
       const started = start <= now;
       const when = start.toLocaleString(undefined, { weekday: "long", hour: "2-digit", minute: "2-digit" });
-      document.getElementById("next").textContent = started ? "Today, from " + start.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }) + " (your time)"
+      el.textContent = started ? "Today, from " + start.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }) + " (your time)"
         : when + " (your time)";
       return;
     }
