@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Almont GG Subtitles</title>
+<meta name="description" content="Privacy policy of the Almont GG Subtitles Twitch extension: no accounts, no tracking, only the language you pick.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.png">
+<style>
+  @font-face { font-family: "Titan One"; src: url("TitanOne-Regular.ttf"); font-display: swap; }
+  @font-face { font-family: "Lilita One"; src: url("LilitaOne-Regular.ttf"); font-display: swap; }
+  @font-face { font-family: "Nunito"; src: url("Nunito.ttf"); font-weight: 200 1000; font-display: swap; }
+  :root { --gold: #ffd65a; --ink: #2b1608; --cream: #fff4d8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-family: "Nunito", sans-serif; color: #fff; background: #1d0f06;
+         background-image: linear-gradient(180deg, rgba(29,15,6,.55), rgba(29,15,6,.96) 35%), url("bg.jpg");
+         background-size: cover; background-position: center top; background-attachment: fixed; }
+  main { max-width: 760px; margin: 0 auto; padding: 30px 16px 60px; }
+  a { color: var(--gold); }
+  a.home { font-family: "Lilita One"; color: var(--cream); text-decoration: none; font-size: 18px; }
+  h1 { font-family: "Titan One"; font-weight: 400; color: var(--gold); font-size: clamp(30px, 6vw, 46px); margin: 14px 0 4px; text-align: center;
+       -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; text-shadow: 0 5px 0 var(--ink); }
+  .lead { text-align: center; font-weight: 800; color: var(--cream); margin: 0 0 22px; }
+  section { margin: 0 0 14px; padding: 14px 18px; border-radius: 16px; background: rgba(43,22,8,.85); border: 3px solid #c98b2b; box-shadow: 0 0 0 3px var(--ink); }
+  h2 { font-family: "Lilita One"; font-weight: 400; font-size: 22px; margin: 0 0 6px; color: #fff; }
+  p, li { font-weight: 600; line-height: 1.5; color: #f6e6c6; }
+  p { margin: 6px 0; }
+  ul { margin: 6px 0; padding-left: 22px; }
+  .date { text-align: center; font-size: 14px; color: #e8d2a8; margin-top: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="home" href="index.html">← Almont GG</a>
+  <h1>Privacy policy</h1>
+  <p class="lead">Almont GG Subtitles, the Twitch extension on the Almont GG channel</p>
+
+  <section>
+    <h2>What the extension does</h2>
+    <p>During the live, Almont's stream shows English subtitles of what he says. The extension lets a viewer read the same
+       subtitles in another language: it puts the translated line over the English one, on the video (or above the chat on mobile).</p>
+  </section>
+
+  <section>
+    <h2>What we collect</h2>
+    <p>Only one thing: <b>the language you pick</b>, as a two-letter code (for example "es").</p>
+    <ul>
+      <li>It is sent to our subtitle relay about every 30 seconds while the extension is open, so the relay knows which languages
+          someone is reading and translates only into those.</li>
+      <li>The relay keeps just the language code and the time it was last asked for. No name, no Twitch ID, nothing that says who you are.</li>
+      <li>Your choice is also remembered in your own browser (local storage), so you do not have to pick it again next time.
+          You can clear it any time from your browser settings, or pick "Off" in the menu.</li>
+    </ul>
+    <p>The extension does not ask Twitch for your identity, does not read or send chat messages, uses no cookies of its own,
+       no ads and no analytics.</p>
+  </section>
+
+  <section>
+    <h2>Where the subtitles come from</h2>
+    <p>The subtitles are Almont's own words. They are transcribed and translated on his computer with an AI service (OpenAI)
+       and then sent to the relay, which passes them to the viewers who chose that language. No viewer data is part of this.</p>
+  </section>
+
+  <section>
+    <h2>Services involved</h2>
+    <ul>
+      <li><b>Twitch</b> runs the extension inside its player. Twitch's own handling of your data is described in the
+          <a href="https://www.twitch.tv/p/legal/privacy-notice/" rel="noopener">Twitch Privacy Notice</a>.</li>
+      <li><b>Supabase</b> hosts the subtitle relay in the European Union (Frankfurt). Like any web server, it may keep short-lived
+          technical logs of connections (such as IP address and time) for security and troubleshooting. We do not use them to identify anyone.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Children</h2>
+    <p>The extension is meant for Twitch users, who must meet Twitch's minimum age. We do not knowingly collect any data about anyone.</p>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <p>Write to Almont on the <a href="https://discord.gg/aeSJP3Ueyt" rel="noopener">Almont GG Discord server</a>. If this policy
+       changes, the new version will be on this page with a new date.</p>
+  </section>
+
+  <p class="date">Last updated: 6 December 2026</p>
+</main>
+</body>
+</html>
